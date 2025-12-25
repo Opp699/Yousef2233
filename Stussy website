@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Stussy 3D Style</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+    }
+
+    body {
+      background: #000;
+      color: #fff;
+      overflow: hidden;
+      perspective: 1200px;
+    }
+
+    /* INTRO ANIMATION */
+    #intro {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      animation: fadeOut 2.8s ease forwards;
+      animation-delay: 2.2s;
+    }
+
+    @keyframes fadeOut {
+      to { opacity: 0; visibility: hidden; }
+    }
+
+    .intro-logo {
+      font-size: 90px;
+      font-weight: bold;
+      letter-spacing: -4px;
+      transform: rotate(-8deg) scale(0.8);
+      animation: popIn 2s ease forwards;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.6) rotate(-10deg); }
+      50% { opacity: 1; transform: scale(1.2) rotate(3deg); }
+      100% { transform: scale(1) rotate(-5deg); }
+    }
+
+    /* MAIN CONTENT */
+    .container {
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      transform-style: preserve-3d;
+    }
+
+    /* 3D ROTATING LOGO */
+    .logo-3d {
+      font-size: 140px;
+      font-weight: bold;
+      text-transform: uppercase;
+      font-family: "Brush Script MT", cursive;
+      letter-spacing: -6px;
+      transform-style: preserve-3d;
+      animation: rotate3D 10s ease-in-out infinite;
+    }
+
+    @keyframes rotate3D {
+      0%   { transform: rotateY(-20deg) rotateX(10deg) translateZ(0); }
+      25%  { transform: rotateY(20deg) rotateX(-10deg) translateZ(40px); }
+      50%  { transform: rotateY(0deg) rotateX(20deg) translateZ(20px); }
+      75%  { transform: rotateY(-15deg) rotateX(-5deg) translateZ(50px); }
+      100% { transform: rotateY(-20deg) rotateX(10deg) translateZ(0); }
+    }
+
+    .tagline {
+      margin-top: 20px;
+      font-size: 22px;
+      letter-spacing: 4px;
+      opacity: 0.7;
+      transform: translateZ(40px);
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- INTRO -->
+  <div id="intro">
+    <div class="intro-logo">STÜSSY</div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="container">
+    <div class="logo-3d">STÜSSY</div>
+    <div class="tagline">CLASSIC STREET CULTURE</div>
+  </div>
+
+</body>
+</html>
